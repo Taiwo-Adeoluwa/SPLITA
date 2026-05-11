@@ -1,0 +1,186 @@
+openapi: 3.0.0
+info: 
+  title: Documentation for Splita users
+  version: 1.0.0
+  description: Splita documentation
+paths:
+  /api/v1/user:
+    post:
+      summary: this endpoint is to create a user
+      tags: [users]  
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: 
+                - email
+                - fullName
+              properties: 
+                fullName:
+                  type: string
+                  example: john doe
+                email: 
+                  type: string
+                  example: johndoe1@gmail.com    
+                phoneNumber:  
+                  type: string
+                  example: 67084766556
+                password:
+                  type: string
+                  example: Gashhja2    
+      responses:
+        '201':
+          description: users successfully created   
+
+
+          
+  /api/v1/user/login:
+    post:
+      summary: this endpoint is to login a user
+      tags: [users]  
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: 
+                - email
+                - password
+              properties: 
+                email: 
+                  type: string
+                  example: johndoe1@gmail.com    
+                password:
+                  type: string
+                  example: Gashhja2    
+      responses:
+        '200':
+          description: user login successfully 
+
+          
+  /api/v1/user/check:
+    post:
+      summary: this endpoint is to verify user email
+      tags: [users]  
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: 
+                - email
+                - otp
+              properties: 
+                email: 
+                  type: string
+                  example: johndoe1@gmail.com    
+                otp:
+                  type: string
+                  example: 706510    
+      responses:
+        '201':
+          description: email verified successfully
+          
+  /api/v1/user/reset-password:
+    post:
+      summary: this endpoint is to reset the password of a user
+      tags: [users]  
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: 
+                - email
+                - otp
+                - password
+                - confirmPassword
+              properties: 
+                email: 
+                  type: string
+                  example: johndoe1@gmail.com
+                otp:
+                  type: string
+                  example: 706510    
+                password:
+                  type: string
+                  example: Dabest89
+                confirmPassword:
+                  type: string
+                  example: Dabest89      
+      responses:
+        '200':
+          description: password reset successfully 
+
+          
+  /api/v1/user/change-password:
+    post:
+      summary: this endpoint is to change password of a user
+      tags: [users] 
+      security: 
+        - bearerAuth: []
+          name: Authorization
+          in: headers 
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: 
+                - oldPassword
+                - newPassword
+                - confirmPassword
+              properties: 
+                oldPassword:
+                  type: string
+                  example: Dabest88
+                newPassword: 
+                  type: string
+                  example: Taiwo889
+                confirmPassword:
+                  type: string
+                  example: Taiwo889    
+      responses:
+        '201':
+          description: password changed successfully 
+
+
+  /api/v1/user/update/{id}:
+    put:
+      summary: this endpoint is to update user information
+      parameters:
+        - in: path
+          name: id
+      tags: [users]  
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: 
+                - bankName
+                - accountNumber
+                - profilePicture
+              properties: 
+                bankName:
+                  type: string
+                  example: Access Bank
+                accountNumber: 
+                  type: string
+                  example: 1234567890
+                profilePicture:
+                  type: string
+                  format: binary
+                  example: file.jpg    
+      responses:
+        '200':
+          description: user information updated successfully  
+          
+            

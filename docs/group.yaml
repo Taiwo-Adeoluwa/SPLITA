@@ -1,0 +1,52 @@
+openapi: 3.0.0
+info: 
+  title: Documentation for Splita groups
+  version: 1.0.0
+  description: Splita documentation
+paths:
+  /api/v1/group:
+    post:
+      summary: this endpoint is to create a group
+      tags: [group]
+      security: 
+        - bearerAuth: []
+          name: Authorization
+          in: headers  
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: 
+                - groupName
+                - contributionAmount
+                - contributionFrequency
+                - payoutFrequency
+                - describeGroup
+                - totalMembers
+
+              properties: 
+                groupName:
+                  type: string
+                  example: Backend developers
+                contributionAmount: 
+                  type: string
+                  example: 300000    
+                contributionFrequency:  
+                  type: string
+                  enum: ['Daily', 'Weekly', 'Monthly']
+                  example: Daily
+                payoutFrequency:  
+                  type: string
+                  enum: ['Daily', 'Weekly', 'Monthly']
+                  example: Weekly  
+                describeGroup:
+                  type: string
+                  example: Group of backend developers  
+                totalMembers:
+                  type: string
+                  example: 10    
+      responses:
+        '201':
+          description: users successfully created
